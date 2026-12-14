@@ -1,23 +1,15 @@
 {
   "compilerOptions": {
-    "rootDir": "./src",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "types": ["node"],
     "outDir": "./dist",
-
-    "module": "nodenext",
-    "moduleResolution": "node",
-    "target": "es2022",
-    "lib": ["es2022"],
-    "types": ["node", "module"],
-
-    "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
-
-    "noUncheckedIndexedAccess": true,
     "strict": true,
     "esModuleInterop": true,
-    "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "ignoreDeprecations": "6.0"
   },
-  "include": ["src/**/*"]
+  "include": ["src/**/*", "prisma7.config.ts"]
 }

@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String             @id @default(uuid())
+  email        String             @unique
+  name         String
+  nativeLang   String
+  learningLang String
+  slots        AvailabilitySlot[] @relation("HostSlots")
+  bookings     Booking[]          @relation("GuestBookings")
+}
+
+model AvailabilitySlot {
+  id        String   @id @default(uuid())
+  hostId    String
+  host      User     @relation("HostSlots", fields: [hostId], references: [id])
+  language  String
+  level     String
+  startTime DateTime
+  endTime   DateTime
+  isBooked  Boolean  @default(false)
+  booking   Booking?
+
+  @@index([language, isBooked, startTime])
+}
+
+model Booking {
+  id        String           @id @default(uuid())
+  slotId    String           @unique
+  slot      AvailabilitySlot @relation(fields: [slotId], references: [id])
+  guestId   String
+  guest     User             @relation("GuestBookings", fields: [guestId], references: [id])
+  roomName  String           @unique
+  status    String           @default("CONFIRMED")
+  createdAt DateTime         @default(now())
+}
