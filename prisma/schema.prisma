@@ -16,6 +16,7 @@ model User {
   id           String             @id @default(uuid())
   email        String             @unique
   name         String
+  phone        String             @default("")
   nativeLang   String
   learningLang String
   slots        AvailabilitySlot[] @relation("HostSlots")
