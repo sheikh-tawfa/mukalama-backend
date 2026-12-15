@@ -53,9 +53,26 @@ const getSlots = async (filter: ListSlotsFilter) => {
     });
   }
 
+  const deleteSlot =async (slotId: string, hostId: string) => {
+    const slot = await prisma.availabilitySlot.findUnique({
+      where: { id: slotId },
+    });
+
+    // console.log("Slot to delete:", slot); // Debugging line
+
+    if (!slot) throw new AppError(404, "Slot not found");
+    if (slot.hostId !== hostId) throw new AppError(403, "Not allowed to delete this slot");
+    if (slot.isBooked) throw new AppError(400, "Cannot delete a booked slot");
+
+    return prisma.availabilitySlot.delete({
+      where: { id: slotId },
+    });
+  }
+
 
 
 export const slotService = {
   createSlot,
-  getSlots
+  getSlots,
+  deleteSlot
 }

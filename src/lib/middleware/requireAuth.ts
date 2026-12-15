@@ -1,13 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
-import { AppError } from "../utils/AppError";
-import { supabase } from "../supabase";
-export interface AuthRequest extends Request {
-  userId?: string;
-  userEmail?: string;
-}
+import { supabase } from "../supabase.js";
+import { AppError } from "../utils/AppError.js";
 
 export const requireAuth = async (
-  req: AuthRequest,
+  req: Request,
   _res: Response,
   next: NextFunction
 ) => {
