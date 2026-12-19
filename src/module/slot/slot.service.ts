@@ -53,6 +53,24 @@ const getSlots = async (filter: ListSlotsFilter) => {
     });
   }
 
+
+  const updateSlot = async (slotId: string, hostId: string, updateData: Partial<CreateSlotInput>) => {
+    const slot = await prisma.availabilitySlot.findUnique({
+      where: { id: slotId },
+    });
+
+    if (!slot) throw new AppError(404, "Slot not found");
+    if (slot.hostId !== hostId) throw new AppError(403, "This is not your slot");
+    if (slot.isBooked) throw new AppError(400, "Cannot update a booked slot");
+
+    const updatedSlot = await prisma.availabilitySlot.update({
+      where: { id: slotId },
+      data: updateData,
+    });
+
+    return updatedSlot;
+  }
+
   const deleteSlot =async (slotId: string, hostId: string) => {
     const slot = await prisma.availabilitySlot.findUnique({
       where: { id: slotId },
@@ -74,5 +92,6 @@ const getSlots = async (filter: ListSlotsFilter) => {
 export const slotService = {
   createSlot,
   getSlots,
+  updateSlot,
   deleteSlot
 }
